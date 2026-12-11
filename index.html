@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Etniker USA update, December 2026</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>html,body{margin:0;height:100%;background:#0F1F17;overflow:hidden}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#stage{position:absolute;left:50%;top:calc((100% - 64px)/2);width:1920px;height:1080px;transform-origin:center center}
 #stage>section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
 #stage>section:not(.on){display:none}
 :root{--ink:#0F1F17;--ink2:#1B3326;--paper:#F6F1E9;--paper2:#ECE4D6;--green:#3DB57A;--green-dk:#1E7A4C;--amber:#F2B33D;--soft-dark:#4A564F;--soft-light:#C9D8CF;}
@@ -132,8 +132,10 @@ table.ct td.m{color:var(--soft-dark);}
 .ptile{display:flex;flex-direction:column;width:220px;}
 .ptile img{width:220px;height:342px;object-fit:cover;}
 
-#nav{position:fixed;right:18px;bottom:14px;font:500 14px Inter,Arial,sans-serif;color:#C9D8CF;display:flex;gap:10px;align-items:center;z-index:9}
-#nav button{background:rgba(255,255,255,.12);color:#F6F1E9;border:0;border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+#nav{position:fixed;left:0;right:0;bottom:0;height:64px;background:#0F1F17;border-top:1px solid rgba(255,255,255,.08);font:500 16px Inter,Arial,sans-serif;color:#C9D8CF;display:flex;gap:18px;align-items:center;justify-content:center;z-index:50}
+#nav button{background:#F6F1E9;color:#0F1F17;border:0;border-radius:10px;width:56px;height:40px;font:600 20px Inter,Arial,sans-serif;cursor:pointer}
+#nav button:hover{background:#F2B33D}
+#nav button:disabled{opacity:.35;cursor:default}
 </style></head><body><div id="stage"><section id="cover" class="dark cover" data-transition="fade">
 <div class="left">
 <div class="rule"></div>
@@ -333,8 +335,8 @@ table.ct td.m{color:var(--soft-dark);}
 <div id="nav"><button id="p" aria-label="Previous slide">&larr;</button><span id="n"></span><button id="x" aria-label="Next slide">&rarr;</button></div>
 <script>
 const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
-function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`}
-function show(j){i=Math.max(0,Math.min(S.length-1,j));S.forEach((s,t)=>s.classList.toggle('on',t===i));document.getElementById('n').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));S[i].querySelectorAll('.rise').forEach(e=>{e.style.animation='none';e.offsetHeight;e.style.animation=''})}
+function fit(){const k=Math.min(innerWidth/1920,(innerHeight-64)/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`}
+function show(j){i=Math.max(0,Math.min(S.length-1,j));S.forEach((s,t)=>s.classList.toggle('on',t===i));document.getElementById('n').textContent=(i+1)+' / '+S.length;document.getElementById('p').disabled=i===0;document.getElementById('x').disabled=i===S.length-1;history.replaceState(null,'','#'+(i+1));S[i].querySelectorAll('.rise').forEach(e=>{e.style.animation='none';e.offsetHeight;e.style.animation=''})}
 addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}if(['ArrowLeft','PageUp'].includes(e.key))show(i-1);if(e.key==='Home')show(0);if(e.key==='End')show(S.length-1)});
 document.getElementById('p').onclick=()=>show(i-1);document.getElementById('x').onclick=()=>show(i+1);
 st.addEventListener('click',e=>{if(e.target.closest('a'))return;show(e.clientX>innerWidth/2?i+1:i-1)});
